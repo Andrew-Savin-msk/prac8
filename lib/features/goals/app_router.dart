@@ -22,7 +22,7 @@ GoRouter buildRouter() {
       GoRoute(
         path: Routes.goalsList,
         name: 'goalsList',
-        builder: (context, state) => const GoalsListScreen(),
+        builder: (context, state) => GoalsListScreen(),
       ),
       GoRoute(
         path: Routes.addGoal,
