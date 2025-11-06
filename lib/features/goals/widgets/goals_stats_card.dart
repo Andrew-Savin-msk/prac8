@@ -1,19 +1,17 @@
 import 'package:flutter/material.dart';
-import '../services/goal_service.dart';
+import '../services/goals_scope.dart';
 import 'progress_text.dart';
 
 class GoalsStatsCard extends StatelessWidget {
-  final GoalService goalService;
+  const GoalsStatsCard({super.key});
 
-  const GoalsStatsCard({super.key, required this.goalService});
-
-  double _averageProgress() {
-    final goals = goalService.goals;
+  double _averageProgress(BuildContext context) {
+    final goals = GoalsScope.of(context).goals;
     if (goals.isEmpty) return 0;
     return goals.map((g) => g.progress).reduce((a, b) => a + b) / goals.length;
   }
 
-  int _completedCount() => goalService.goals.where((g) => g.isCompleted).length;
+  int _completedCount(BuildContext context) => GoalsScope.of(context).goals.where((g) => g.isCompleted).length;
 
   @override
   Widget build(BuildContext context) {
@@ -27,20 +25,20 @@ class GoalsStatsCard extends StatelessWidget {
           children: [
             Column(children: [
               Text(
-                '${goalService.goals.length}',
+                '${GoalsScope.of(context).goals.length}',
                 style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
               ),
               const Text('Всего целей'),
             ]),
             Column(children: [
               Text(
-                '${_completedCount()}',
+                '${_completedCount(context)}',
                 style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
               ),
               const Text('Выполнено'),
             ]),
             Column(children: [
-              ProgressText(progress: _averageProgress()),
+              ProgressText(progress: _averageProgress(context)),
             ]),
           ],
         ),
