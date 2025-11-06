@@ -5,7 +5,8 @@ import '../app_router.dart';
 import '../models/goal_model.dart';
 import '../services/goal_service.dart';
 import '../widgets/goal_card.dart';
-import '../services/goals_scope.dart';
+import 'package:get_it/get_it.dart';
+import '../services/goal_service.dart';
 import 'goal_detail_screen.dart';
 
 class CompletedGoalsScreen extends StatefulWidget {
@@ -17,7 +18,7 @@ class CompletedGoalsScreen extends StatefulWidget {
 
 class _CompletedGoalsScreenState extends State<CompletedGoalsScreen> {
   List<MapEntry<int, Goal>> _completedEntries() {
-    return GoalsScope.of(context).goals.asMap().entries
+    return GetIt.I<GoalService>().goals.asMap().entries
         .where((e) => e.value.isCompleted)
         .toList();
   }
@@ -45,7 +46,9 @@ class _CompletedGoalsScreenState extends State<CompletedGoalsScreen> {
     );
 
     if (ok == true) {
-      GoalsScope.read(context).deleteCompleted();
+      setState(() {
+        GetIt.I<GoalService>().goals.removeWhere((g) => g.isCompleted);
+      });
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text('Удалено целей: $count')),
       );
@@ -81,7 +84,7 @@ class _CompletedGoalsScreenState extends State<CompletedGoalsScreen> {
           return GoalCard(
             goal: goal,
             onDelete: () {
-              GoalsScope.read(context).deleteGoal(originalIndex);
+              setState(() => GetIt.I<GoalService>().deleteGoal(originalIndex));
             },
             onTap: () {
               Navigator.push(

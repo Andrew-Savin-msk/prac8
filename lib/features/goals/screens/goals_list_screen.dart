@@ -6,7 +6,8 @@ import '../services/goal_service.dart';
 import '../widgets/goals_stats_card.dart';
 import '../widgets/goals_search_bar.dart';
 import '../widgets/goals_list_view.dart';
-import '../services/goals_scope.dart';
+import 'package:get_it/get_it.dart';
+import '../services/goal_service.dart';
 import 'add_goal_screen.dart';
 import 'completed_goals_screen.dart';
 import 'goal_detail_screen.dart';
@@ -36,7 +37,7 @@ class _GoalsListScreenState extends State<GoalsListScreen> {
           ),
           ElevatedButton(
             onPressed: () {
-              GoalsScope.read(context).deleteGoal(index);
+              setState(() => GetIt.I<GoalService>().deleteGoal(index));
               Navigator.pop(context);
             },
             child: const Text('Удалить'),
@@ -48,7 +49,7 @@ class _GoalsListScreenState extends State<GoalsListScreen> {
 
   List<Goal> _filteredGoals() {
     final query = _searchController.text.toLowerCase();
-    return GoalsScope.of(context).goals
+    return GetIt.I<GoalService>().goals
         .where((g) => g.title.toLowerCase().contains(query))
         .toList();
   }
@@ -56,7 +57,6 @@ class _GoalsListScreenState extends State<GoalsListScreen> {
   @override
   Widget build(BuildContext context) {
     final goals = _filteredGoals();
-
     return Scaffold(
       appBar: AppBar(
         title: const Text('Менеджер целей'),

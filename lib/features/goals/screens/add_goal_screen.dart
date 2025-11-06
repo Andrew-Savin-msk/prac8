@@ -3,7 +3,8 @@ import 'package:go_router/go_router.dart';
 import '../app_router.dart';
 import '../models/goal_model.dart';
 import '../services/goal_service.dart';
-import '../services/goals_scope.dart';
+import 'package:get_it/get_it.dart';
+import '../services/goal_service.dart';
 import 'goals_list_screen.dart';
 
 class AddGoalScreen extends StatefulWidget {
@@ -54,7 +55,7 @@ class _AddGoalScreenState extends State<AddGoalScreen> {
       deadline: _deadline!,
     );
 
-    GoalsScope.read(context).addGoal(goal);
+    GetIt.I<GoalService>().addGoal(goal);
 
     context.go(Routes.goalsList);
   }
