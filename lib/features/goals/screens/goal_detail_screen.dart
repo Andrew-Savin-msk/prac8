@@ -3,6 +3,9 @@ import 'package:go_router/go_router.dart';
 import '../app_router.dart';
 import '../models/goal_model.dart';
 import '../widgets/progress_text.dart';
+import '../widgets/progress_text.dart';
+import '../services/goals_scope.dart';
+
 
 class GoalDetailScreen extends StatefulWidget {
   final Goal goal;
@@ -20,14 +23,13 @@ class _GoalDetailScreenState extends State<GoalDetailScreen> {
     final text = _subtaskController.text.trim();
     if (text.isEmpty) return;
 
-    setState(() {
-      widget.goal.subtasks.add(Subtask(title: text));
-      _subtaskController.clear();
-    });
+    GoalsScope.read(context).addSubtask(widget.goal, text);
+    _subtaskController.clear();
   }
 
   @override
   Widget build(BuildContext context) {
+    final _ = GoalsScope.of(context);
     final goal = widget.goal;
     final subtasks = goal.subtasks;
 
@@ -63,7 +65,8 @@ class _GoalDetailScreenState extends State<GoalDetailScreen> {
                     title: Text(sub.title),
                     value: sub.done,
                     onChanged: (val) {
-                      setState(() => sub.done = val ?? false);
+                      if (val == null) return;
+                      GoalsScope.read(context).toggleSubtask(widget.goal, index, val);
                     },
                   );
                 },

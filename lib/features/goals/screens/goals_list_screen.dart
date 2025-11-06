@@ -6,21 +6,20 @@ import '../services/goal_service.dart';
 import '../widgets/goals_stats_card.dart';
 import '../widgets/goals_search_bar.dart';
 import '../widgets/goals_list_view.dart';
+import '../services/goals_scope.dart';
 import 'add_goal_screen.dart';
 import 'completed_goals_screen.dart';
 import 'goal_detail_screen.dart';
 import 'profile_screen.dart';
 
 class GoalsListScreen extends StatefulWidget {
-  final GoalService? goalService;
-  const GoalsListScreen({super.key, this.goalService});
+  const GoalsListScreen({super.key});
 
   @override
   State<GoalsListScreen> createState() => _GoalsListScreenState();
 }
 
 class _GoalsListScreenState extends State<GoalsListScreen> {
-  late final GoalService _goalService = widget.goalService ?? GoalService();
   final TextEditingController _searchController = TextEditingController();
   String _sortBy = 'none';
 
@@ -37,7 +36,7 @@ class _GoalsListScreenState extends State<GoalsListScreen> {
           ),
           ElevatedButton(
             onPressed: () {
-              setState(() => _goalService.deleteGoal(index));
+              GoalsScope.read(context).deleteGoal(index);
               Navigator.pop(context);
             },
             child: const Text('Удалить'),
@@ -49,7 +48,7 @@ class _GoalsListScreenState extends State<GoalsListScreen> {
 
   List<Goal> _filteredGoals() {
     final query = _searchController.text.toLowerCase();
-    return _goalService.goals
+    return GoalsScope.of(context).goals
         .where((g) => g.title.toLowerCase().contains(query))
         .toList();
   }
@@ -82,7 +81,7 @@ class _GoalsListScreenState extends State<GoalsListScreen> {
         padding: const EdgeInsets.all(16),
         child: Column(
           children: [
-            GoalsStatsCard(goalService: _goalService),
+            const GoalsStatsCard(),
             GoalsSearchBar(
               controller: _searchController,
               onChanged: () => setState(() {}),
