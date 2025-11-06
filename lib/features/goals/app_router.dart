@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'models/goal_model.dart';
-import 'services/goal_service.dart';
 import 'screens/goals_list_screen.dart';
 import 'screens/add_goal_screen.dart';
 import 'screens/profile_screen.dart';
@@ -16,19 +15,19 @@ final class Routes {
   static const goalDetail = '/goal-detail';
 }
 
-GoRouter buildRouter(GoalService goalService) {
+GoRouter buildRouter() {
   return GoRouter(
     initialLocation: Routes.goalsList,
     routes: [
       GoRoute(
         path: Routes.goalsList,
         name: 'goalsList',
-        builder: (context, state) => GoalsListScreen(goalService: goalService),
+        builder: (context, state) => const GoalsListScreen(),
       ),
       GoRoute(
         path: Routes.addGoal,
         name: 'addGoal',
-        builder: (context, state) => AddGoalScreen(goalService: goalService),
+        builder: (context, state) => const AddGoalScreen(),
       ),
       GoRoute(
         path: Routes.profile,
@@ -38,7 +37,7 @@ GoRouter buildRouter(GoalService goalService) {
       GoRoute(
         path: Routes.completed,
         name: 'completed',
-        builder: (context, state) => CompletedGoalsScreen(goalService: goalService),
+        builder: (context, state) => const CompletedGoalsScreen(),
       ),
       GoRoute(
         path: Routes.goalDetail,
@@ -51,4 +50,3 @@ GoRouter buildRouter(GoalService goalService) {
     ],
   );
 }
-
