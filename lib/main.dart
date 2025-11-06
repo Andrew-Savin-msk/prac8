@@ -1,19 +1,23 @@
 import 'package:flutter/material.dart';
 import 'features/goals/services/goal_service.dart';
+import 'features/goals/services/goals_scope.dart';
 import 'features/goals/app_router.dart';
 
 void main() {
-  final goalService = GoalService();
-  runApp(MyApp(goalService: goalService));
+  runApp(
+    GoalsScope(
+      service: GoalService(),
+      child: const MyApp(),
+    ),
+  );
 }
 
 class MyApp extends StatelessWidget {
-  final GoalService goalService;
-  const MyApp({super.key, required this.goalService});
+  const MyApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final router = buildRouter(goalService);
+    final router = buildRouter(); // без параметров
     return MaterialApp.router(
       debugShowCheckedModeBanner: false,
       title: 'Goals',
